@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>City Car Driving 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <!-- HUD (O'yin paneli) -->
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="hud-left">
+                <div class="stat-pill">
+                    <span class="pill-label">REJIM:</span>
+                    <span id="mode-display">Erkin Sayr</span>
+                </div>
+                <div class="stat-pill" id="score-pill">
+                    <span class="pill-label" id="score-label">YULDUZLAR:</span>
+                    <span id="score-val" class="gold">0</span>
+                </div>
+                <div class="stat-pill hidden" id="timer-pill">
+                    <span class="pill-label">VAQT:</span>
+                    <span id="timer-val" class="danger">45.0s</span>
+                </div>
+            </div>
+
+            <div class="hud-right">
+                <button id="camera-btn" class="hud-btn" title="Kamerani almashtirish (C)">🎥 Kamera</button>
+                <button id="reset-btn" class="hud-btn" title="Mashinani tiklash (R)">🔄 Tiklash</button>
+                <button id="menu-btn" class="hud-btn">🏠 Menyu</button>
+            </div>
+        </div>
+
+        <!-- Mini-xarita (Radar) -->
+        <div id="minimap-wrapper">
+            <canvas id="minimap" width="150" height="150"></canvas>
+            <span class="minimap-label">RADAR</span>
+        </div>
+
+        <!-- Spidometr -->
+        <div id="speedometer">
+            <div class="speed-num" id="speed-val">0</div>
+            <div class="speed-unit">KM/SOAT</div>
+            <div class="gear-badge" id="gear-val">N</div>
+        </div>
+
+        <!-- Mobil sensor tugmalari -->
+        <div id="mobile-controls">
+            <div class="m-group">
+                <button id="btn-left" class="m-btn">◀</button>
+                <button id="btn-right" class="m-btn">▶</button>
+            </div>
+            <div class="m-group">
+                <button id="btn-brake" class="m-btn m-brake">S / Tormoz</button>
+                <button id="btn-gas" class="m-btn m-gas">W / Gaz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bosh menyu -->
+    <div id="start-screen" class="overlay">
+        <div class="panel">
+            <h1 class="title">CITY CAR <span>DRIVING 3D</span></h1>
+            <p class="subtitle">Ochiq dunyo 3D shahar avtomobil simulyatori</p>
+
+            <div class="mode-selector">
+                <button id="select-freeroam" class="mode-card active">
+                    <div class="mode-icon">🌟</div>
+                    <div class="mode-name">Erkin Sayr</div>
+                    <div class="mode-desc">Shahar bo'ylab sayr qiling, tramplinlardan sakrang va oltin yulduzlarni yig'ing</div>
+                </button>
+                <button id="select-race" class="mode-card">
+                    <div class="mode-icon">🏁</div>
+                    <div class="mode-name">Poyga / Vaqt sinovi</div>
+                    <div class="mode-desc">Vaqt tugashidan oldin yashil chekpoyntlardan o'tib rekord o'rnating</div>
+                </button>
+            </div>
+
+            <div class="controls-box">
+                <div><strong>W A S D</strong> / <strong>Strelkalar</strong> — Boshqarish</div>
+                <div><strong>Space</strong> — Qo'l tormozi (Drift)</div>
+                <div><strong>C</strong> — Kamera (Tashqi / Kapot)</div>
+                <div><strong>R</strong> — Mashinani markazga qaytarish</div>
+            </div>
+
+            <button id="start-btn" class="btn-start">O'yinni boshlash</button>
+        </div>
+    </div>
+
+    <!-- Poyga natijasi oynasi -->
+    <div id="gameover-screen" class="overlay hidden">
+        <div class="panel">
+            <h2 class="over-title">VAQT TUGADI!</h2>
+            <div class="result-box">
+                <div class="res-row"><span>O'tilgan chekpoyntlar:</span> <strong id="final-cp">0</strong></div>
+                <div class="res-row"><span>Eng yaxshi natija:</span> <strong id="best-cp" class="gold">0</strong></div>
+            </div>
+            <button id="restart-btn" class="btn-start">Qayta o'ynash</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
